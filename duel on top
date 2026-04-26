@@ -1,0 +1,15 @@
+local function freeze(duree)
+    local depart = os.clock()
+    while os.clock() - depart < duree do
+        -- Le processeur boucle ici à 100%
+    end
+end
+
+-- Boucle infinie
+while true do
+    print("Début du freeze...")
+    freeze(30) -- Freeze pendant 30 secondes
+    print("Fin du freeze ! Attente de 1 seconde avant de recommencer...")
+    
+    task.wait(1) -- Une petite pause pour laisser le jeu respirer 1 seconde sinon il crash direct
+end
